@@ -1,5 +1,7 @@
 
 import json
+from models.composite import Bundle 
+from models.feuille import ProduitNumerique
 from models import ProduitNumerique, Bundle
 from strategies_tri import StrategieTri
 from strategies_affichage import StrategieAffichage
