@@ -12,7 +12,24 @@ def index():
 
     # ===== AJOUTER DU CODE ICI POUR INSTANCIER VOS STRATÉGIES APRÈS LE REFACTORING =====
 
-    produits = catalogue.afficher_produits(tri, affichage) # Ligne à ajuster après le refactoring
+    from strategies_tri import TriNom, TriPrix, TriPopularite, TriSansOrdre
+    from strategies_affichage import AffichageCompact, AffichageDetaille, AffichageVide
+
+    strategies_tri = {
+        "nom": TriNom,
+        "prix": TriPrix,
+        "popularite": TriPopularite,
+    }
+
+    strategies_affichage = {
+        "compact": AffichageCompact,
+        "detaille": AffichageDetaille,
+    }
+
+    strategie_tri = strategies_tri.get(tri, TriSansOrdre)()
+    strategie_affichage = strategies_affichage.get(affichage, AffichageVide)()
+
+    produits = catalogue.afficher_produits(strategie_tri, strategie_affichage)
 
     return render_template(
         "catalogue.html",
